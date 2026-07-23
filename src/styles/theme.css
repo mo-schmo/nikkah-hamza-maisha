@@ -1,0 +1,149 @@
+:root {
+  /* Palette */
+  --color-slate-blue: #556080;
+  --color-powder-blue: #a9bcd0;
+  --color-ivory: #f4efe2;
+  --color-cream: #f4efe2;
+  --color-gold: #c7a65a;
+  --color-ink: #2c3a4f;
+  --color-page-bg: #fbf9f4;
+
+  /* Semantic aliases */
+  --bg: var(--color-page-bg);
+  --surface: var(--color-ivory);
+  --text: var(--color-ink);
+  --text-muted: var(--color-slate-blue);
+  --accent: var(--color-gold);
+  --accent-soft: var(--color-powder-blue);
+
+  /* Fonts: decorative script for display + clean sans for readable body/UI */
+  --font-script: "Great Vibes", cursive;
+  --font-script-alt: "Great Vibes", cursive;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-sans);
+  --font-arabic: "Amiri", "Scheherazade New", "Segoe UI", serif;
+
+  /* Layout tokens */
+  --scene-max-width: 1100px;
+  --radius: 14px;
+  --shadow-soft: 0 18px 50px -20px rgba(44, 58, 79, 0.45);
+  --ease-scene: cubic-bezier(0.6, 0.05, 0.2, 0.95);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  /* Scenes are full-viewport swap-ins: no document scroll. */
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Script display type for names/headers */
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* Letter-spaced small-caps labels used throughout */
+.label-caps {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.label-caps--gold {
+  color: var(--accent);
+}
+
+.label-caps--sm {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+/* Full-viewport scene wrapper shared by every scene */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.scene__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--scene-max-width);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

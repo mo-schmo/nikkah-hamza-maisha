@@ -1,0 +1,247 @@
+.envelope-scene__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 3.2vh, 2.4rem);
+}
+
+.envelope-scene__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.envelope-scene__eyebrow {
+  opacity: 0.85;
+}
+
+.envelope-scene__names {
+  font-size: clamp(2.9rem, 9vw, 5.8rem);
+  color: var(--color-slate-blue);
+  line-height: 0.95;
+}
+
+.envelope-scene__names .amp {
+  color: var(--color-gold);
+  padding: 0 0.08em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Envelope                                                            */
+/* ------------------------------------------------------------------ */
+
+.envelope {
+  --env-w: clamp(240px, 62vw, 440px);
+  width: var(--env-w);
+  aspect-ratio: 460 / 300;
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  outline: none;
+  border-radius: 12px;
+  animation: envelope-deliver 1.35s var(--ease-scene) both;
+}
+
+/* Envelope "delivered": drops in from above with a soft settle. */
+@keyframes envelope-deliver {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40%, -130vh, 0) rotate(-14deg) scale(0.5);
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(0, 18px, 0) rotate(3deg) scale(1.03);
+  }
+  85% {
+    transform: translate3d(0, -6px, 0) rotate(-1.5deg) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 10px;
+}
+
+.envelope__float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: envelope-float 6.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.envelope__body {
+  --px: 0;
+  --py: 0;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -7deg));
+  transition: transform 0.25s ease-out;
+  filter: drop-shadow(0 30px 34px rgba(44, 58, 79, 0.34));
+}
+
+.envelope__panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+/* Solid back panel revealed when the flap opens (envelope interior). */
+.envelope__back {
+  border-radius: 10px;
+  background:
+    linear-gradient(150deg, #b9c9da 0%, #9aafc5 55%, #8ba2ba 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Faint paper grain over the whole envelope. */
+.envelope__back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.envelope__seams {
+  z-index: 1;
+}
+
+/* The opening top flap. */
+.envelope__flap {
+  z-index: 2;
+  transform-origin: 50% 0%;
+  transform: translateZ(2px) rotateX(0deg);
+  backface-visibility: hidden;
+  transition: transform 0.62s var(--ease-scene) 0.14s;
+}
+
+.envelope__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) translateZ(14px);
+  transform-origin: center;
+  z-index: 3;
+  transition:
+    transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
+  filter: drop-shadow(0 6px 8px rgba(44, 58, 79, 0.4));
+}
+
+.envelope__seal-crack {
+  opacity: 0;
+  transition: opacity 0.2s ease 0.08s;
+}
+
+/* --- Opening state --------------------------------------------------- */
+
+.envelope.is-opening .envelope__flap {
+  transform: translateZ(2px) rotateX(-172deg);
+}
+
+.envelope.is-opening .envelope__seal {
+  transform: translate(-50%, -50%) translateZ(46px) translateY(-26px)
+    rotate(-13deg) scale(0.92);
+  opacity: 0;
+}
+
+.envelope.is-opening .envelope__seal-crack {
+  opacity: 0.7;
+}
+
+.envelope.is-opening .envelope__float {
+  animation-play-state: paused;
+}
+
+/* Freeze parallax while opening for a clean flip. */
+.envelope.is-opening .envelope__body {
+  transform: rotateY(0deg) rotateX(0deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* Call to action                                                      */
+/* ------------------------------------------------------------------ */
+
+.envelope-scene__cta {
+  position: relative;
+  padding: 0.4em 0.2em;
+  color: var(--color-slate-blue);
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.envelope-scene__cta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.1em;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transform: translateX(-50%);
+  transition: width 0.35s var(--ease-scene);
+}
+
+.envelope-scene__cta:hover,
+.envelope-scene__cta:focus-visible {
+  color: var(--color-gold);
+  letter-spacing: 0.34em;
+}
+
+.envelope-scene__cta:hover::after,
+.envelope-scene__cta:focus-visible::after {
+  width: 78%;
+}
+
+.envelope:focus-visible .envelope__body,
+.envelope:hover .envelope__body {
+  filter: drop-shadow(0 34px 40px rgba(44, 58, 79, 0.42));
+}
+
+@keyframes envelope-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 520px) {
+  .envelope {
+    --env-w: min(78vw, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope__float {
+    animation: none;
+  }
+  .envelope__body {
+    transform: none;
+  }
+}
