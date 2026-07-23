@@ -10,6 +10,12 @@
   scrollbar-color: var(--color-powder-blue) transparent;
 }
 
+@media (max-width: 640px) {
+  .details-scene {
+    padding-bottom: calc(clamp(2rem, 5vw, 4rem) + var(--music-bar-h));
+  }
+}
+
 .details-scene::-webkit-scrollbar {
   width: 9px;
 }

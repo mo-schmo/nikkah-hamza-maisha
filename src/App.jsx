@@ -7,6 +7,7 @@ import Envelope from './scenes/Envelope'
 import Hub from './scenes/Hub'
 import Details from './scenes/Details'
 import Rsvp from './scenes/Rsvp'
+import MusicPlayer from './components/MusicPlayer'
 
 const SCENE_COMPONENTS = {
   envelope: Envelope,
@@ -49,6 +50,7 @@ export default function App() {
       <main style={{ position: 'fixed', inset: 0, zIndex: 1 }}>
         <SceneLayer />
       </main>
+      <MusicPlayer />
     </SceneRouterProvider>
   )
 }

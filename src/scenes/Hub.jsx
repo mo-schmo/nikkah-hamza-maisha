@@ -7,7 +7,6 @@ import {
   staggerContainer,
 } from '../transitions'
 import Countdown from '../components/Countdown'
-import MusicPlayer from '../components/MusicPlayer'
 import { FloralBouquet, FloralCorner } from '../components/Flowers'
 import { EnvelopeMotif, NikahCouple } from './hub/HubDecor'
 import './hub/hub.css'
@@ -66,7 +65,6 @@ export default function Hub() {
       >
         <div className="hub__grid">
           <motion.div className="hub__col hub__col--left" variants={contentVariants}>
-            <MusicPlayer />
             <Countdown target={targetRef.current} />
           </motion.div>
 

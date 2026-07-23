@@ -6,6 +6,12 @@
   scrollbar-width: thin;
 }
 
+@media (max-width: 640px) {
+  .scene.hub-scene {
+    padding-bottom: calc(clamp(1.25rem, 3.5vw, 2.75rem) + var(--music-bar-h));
+  }
+}
+
 .hub-scene .hub__inner {
   max-width: 1180px;
   margin: auto;
@@ -178,97 +184,6 @@
 .countdown__done {
   font-size: 2rem;
   color: var(--color-gold);
-}
-
-/* Music player / vinyl */
-.music {
-  display: flex;
-  justify-content: center;
-}
-
-.music__disc {
-  position: relative;
-  width: clamp(160px, 24vw, 210px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  filter: drop-shadow(0 14px 26px rgba(44, 58, 79, 0.35));
-  transition: transform 220ms var(--ease-scene);
-}
-
-.music__disc:hover {
-  transform: scale(1.03);
-}
-
-.music__disc:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 4px;
-  border-radius: 50%;
-}
-
-.music__ring {
-  position: absolute;
-  inset: 0;
-  animation: hub-spin 26s linear infinite;
-  animation-play-state: paused;
-}
-
-.music__ring-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.music__ring-text {
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  fill: var(--color-gold);
-}
-
-.music__vinyl {
-  position: relative;
-  width: 74%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, #3a4658 0%, #222b39 60%, #161d28 100%);
-  display: grid;
-  place-items: center;
-  animation: hub-spin 8s linear infinite;
-  animation-play-state: paused;
-}
-
-.music__grooves {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.06) 0 2px,
-    transparent 2px 5px
-  );
-}
-
-.music__center {
-  position: relative;
-  width: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-powder-blue), var(--color-slate-blue));
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 0 0 3px var(--color-cream);
-}
-
-.music__icon {
-  font-size: 0.8rem;
-  color: var(--color-cream);
-  line-height: 1;
-}
-
-.music__disc.is-playing .music__ring,
-.music__disc.is-playing .music__vinyl {
-  animation-play-state: running;
 }
 
 /* Swans + RSVP tag / decor blocks */
@@ -459,15 +374,6 @@
   }
   .hub__col--right {
     order: 3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .music__ring,
-  .music__vinyl,
-  .music__disc.is-playing .music__ring,
-  .music__disc.is-playing .music__vinyl {
-    animation: none !important;
   }
 }
 

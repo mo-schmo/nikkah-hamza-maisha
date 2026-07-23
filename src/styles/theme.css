@@ -139,6 +139,13 @@ svg {
   max-width: var(--scene-max-width);
 }
 
+/* Reserve room for the docked mobile music bar so it never covers content. */
+@media (max-width: 640px) {
+  .scene {
+    padding-bottom: calc(clamp(1.25rem, 4vw, 3rem) + var(--music-bar-h));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.001ms !important;
