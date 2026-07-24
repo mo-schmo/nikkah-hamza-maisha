@@ -208,20 +208,6 @@ export default function Rsvp() {
                     />
                   </div>
 
-                  <div className="rsvp-field">
-                    <label className="rsvp-field__label rsvp-field__label--sub" htmlFor="song">
-                      Is there a song that would get you on the dance floor? We'd
-                      love to hear your suggestion.
-                    </label>
-                    <textarea
-                      id="song"
-                      className="rsvp-textarea"
-                      name="Song suggestion"
-                      rows={3}
-                      placeholder="Your dance-floor anthem…"
-                    />
-                  </div>
-
                   {!configured && (
                     <p className="rsvp-notice" role="status">
                       <span className="rsvp-notice__mark" aria-hidden="true">&#9670;</span>
