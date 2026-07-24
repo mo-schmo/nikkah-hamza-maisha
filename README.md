@@ -14,7 +14,7 @@ subtle camera dolly, all gated behind `prefers-reduced-motion`.
 - Animated envelope open (3D flap + wax-seal crack) that zooms through into the Hub
 - Live countdown to the ceremony
 - Background music toggle (spinning vinyl)
-- The Details: date & location + embedded map, dress-code palette, timeline, honeymoon fund
+- The Details: date & location + embedded map, dress-code palette, timeline, gifts
 - The RSVP: Formspree-backed form with an animated thank-you state
 - Deep-linkable scenes via URL hash (`#hub`, `#details`, `#rsvp`) with working browser back/forward
 - Responsive (mobile → desktop) and reduced-motion friendly

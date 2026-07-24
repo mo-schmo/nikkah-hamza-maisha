@@ -1,4 +1,11 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { prefersReducedMotion } from '../transitions'
+
 export default function Registry() {
+  const [open, setOpen] = useState(false)
+  const reduced = prefersReducedMotion()
+
   return (
     <div className="registry">
       <svg
@@ -62,14 +69,47 @@ export default function Registry() {
         <p className="registry__lead">
           Your presence is the greatest gift of all.
         </p>
-        <p className="registry__body">
-          If you would like to contribute to our next chapter, please Zelle
+        <p className="registry__note">
+          Truly, gifts are <strong>not necessary or expected</strong>. Sharing
+          this day with you &mdash; in person or in prayer &mdash; is more than
+          enough for us.
         </p>
-        <p className="registry__numbers">
-          <a href="tel:+19734778222">973.477.8222</a>
-          <span className="registry__or">or</span>
-          <a href="tel:+15863447906">586.344.7906</a>
-        </p>
+
+        <button
+          type="button"
+          className="registry__toggle"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+        >
+          <span>{open ? 'Hide gift details' : 'If you\u2019d still like to give'}</span>
+          <span className="registry__toggle-icon" aria-hidden="true">
+            {open ? '\u2212' : '+'}
+          </span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="reveal"
+              className="registry__reveal"
+              initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              animate={reduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+              exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.42, ease: [0.6, 0.05, 0.2, 0.95] }}
+              style={{ overflow: 'hidden' }}
+            >
+              <p className="registry__body">
+                Should you wish to, you are welcome to send a gift toward our
+                next chapter via Zelle.
+              </p>
+              <p className="registry__numbers">
+                <a href="tel:+19734778222">973.477.8222</a>
+                <span className="registry__or">or</span>
+                <a href="tel:+15863447906">586.344.7906</a>
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )

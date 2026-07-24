@@ -281,10 +281,59 @@
   margin-bottom: 1rem;
 }
 
+.registry__note {
+  color: var(--color-ink);
+  font-size: clamp(0.98rem, 2.4vw, 1.1rem);
+  line-height: 1.55;
+  max-width: 40ch;
+  margin: 0 auto;
+}
+
+.registry__note strong {
+  color: var(--color-slate-blue);
+  font-weight: 700;
+}
+
+.registry__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 1.4rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-slate-blue);
+  box-shadow: inset 0 0 0 1px rgba(199, 166, 90, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 200ms var(--ease-scene), color 200ms var(--ease-scene),
+    box-shadow 200ms var(--ease-scene);
+}
+
+.registry__toggle:hover,
+.registry__toggle:focus-visible {
+  background: var(--color-gold);
+  color: var(--color-ivory);
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+  outline: none;
+}
+
+.registry__toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.registry__reveal {
+  color: var(--color-ink);
+}
+
 .registry__body {
   color: var(--color-ink);
   font-size: clamp(1rem, 2.5vw, 1.15rem);
-  margin-bottom: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
 }
 
 .registry__numbers {

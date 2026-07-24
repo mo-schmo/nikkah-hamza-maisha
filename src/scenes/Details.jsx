@@ -98,9 +98,9 @@ export default function Details() {
         <motion.section
           className="details-section"
           variants={item}
-          aria-label="Honeymoon fund"
+          aria-label="Gifts"
         >
-          <h2 className="details-section__heading">Honeymoon Fund</h2>
+          <h2 className="details-section__heading">Gifts</h2>
           <Registry />
         </motion.section>
 
