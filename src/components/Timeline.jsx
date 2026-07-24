@@ -60,12 +60,10 @@ function CakeIcon() {
   )
 }
 
-function MusicIcon() {
+function HeartIcon() {
   return (
     <svg {...ICON_PROPS} aria-hidden="true">
-      <path d="M9 18V6l10-2v12" />
-      <circle cx="6.5" cy="18" r="2.5" />
-      <circle cx="16.5" cy="16" r="2.5" />
+      <path d="M12 20s-7-4.5-9-9.2C1.5 6.9 3.6 4 6.7 4 9 4 12 6.5 12 6.5S15 4 17.3 4c3.1 0 5.2 2.9 3.7 6.8C19 15.5 12 20 12 20z" />
     </svg>
   )
 }
@@ -99,8 +97,8 @@ const EVENTS = [
   },
   {
     time: '3:15 – 3:45 PM',
-    title: 'Open dance floor',
-    Icon: MusicIcon,
+    title: 'Closing',
+    Icon: HeartIcon,
   },
 ]
 
