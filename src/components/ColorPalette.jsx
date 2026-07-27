@@ -1,10 +1,10 @@
-const BLUES = [
-  { name: 'Powder', hex: '#9AB8D6' },
-  { name: 'Sky Steel', hex: '#6F9AC4' },
-  { name: 'Steel Blue', hex: '#4F80B0' },
-  { name: 'Ocean', hex: '#2F6690' },
-  { name: 'Deep Sea', hex: '#1F5680' },
-  { name: 'Navy', hex: '#0F4271' },
+const PINKS = [
+  { name: 'Blush', hex: '#F7D9DE' },
+  { name: 'Petal', hex: '#F4B8C4' },
+  { name: 'Rose', hex: '#E89AA8' },
+  { name: 'Dusty Rose', hex: '#D98C9A' },
+  { name: 'Mauve', hex: '#C4707F' },
+  { name: 'Berry', hex: '#A9546A' },
 ]
 
 const NEUTRALS = [
@@ -51,7 +51,7 @@ function SwatchRow({ label, swatches }) {
 export default function ColorPalette() {
   return (
     <div className="palette">
-      <SwatchRow label="Something blue" swatches={BLUES} />
+      <SwatchRow label="Blush & rose" swatches={PINKS} />
       <SwatchRow label="Warm neutrals" swatches={NEUTRALS} />
     </div>
   )
