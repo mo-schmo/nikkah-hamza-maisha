@@ -1,11 +1,12 @@
 :root {
-  /* Palette */
-  --color-slate-blue: #556080;
-  --color-powder-blue: #a9bcd0;
+  /* Palette — dusty rose + beige (blue theme retired) */
+  --color-slate-blue: #a8546a;
+  --color-slate-blue-deep: #6f3446;
+  --color-powder-blue: #eaa9b6;
   --color-ivory: #f4efe2;
   --color-cream: #f4efe2;
   --color-gold: #c7a65a;
-  --color-ink: #2c3a4f;
+  --color-ink: #3f3239;
   --color-page-bg: #fbf9f4;
 
   /* Semantic aliases */

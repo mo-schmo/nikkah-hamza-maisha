@@ -26,7 +26,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--color-slate-blue) 0%, #4a566f 100%);
+  background: linear-gradient(160deg, var(--color-slate-blue) 0%, var(--color-slate-blue-deep) 100%);
   color: var(--color-ivory);
   padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 3rem);
   box-shadow: var(--shadow-soft);
@@ -283,7 +283,7 @@
 }
 
 .rsvp-submit:hover:not(:disabled) {
-  background: #4a566f;
+  background: var(--color-slate-blue-deep);
   transform: translateY(-1px);
 }
 
@@ -363,7 +363,7 @@
 }
 
 .rsvp-thanks__button:hover {
-  background: #4a566f;
+  background: var(--color-slate-blue-deep);
   transform: translateY(-1px);
 }
 

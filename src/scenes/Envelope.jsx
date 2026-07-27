@@ -113,13 +113,13 @@ export default function Envelope() {
               >
                 <defs>
                   <linearGradient id="env-bottom" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#aec0d3" />
-                    <stop offset="1" stopColor="#9cb2c8" />
+                    <stop offset="0" stopColor="#e8dfca" />
+                    <stop offset="1" stopColor="#dccfb4" />
                   </linearGradient>
                   <linearGradient id="env-side" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#a4b8cd" />
-                    <stop offset="0.5" stopColor="#b4c5d7" />
-                    <stop offset="1" stopColor="#a4b8cd" />
+                    <stop offset="0" stopColor="#e2d8c1" />
+                    <stop offset="0.5" stopColor="#efe7d6" />
+                    <stop offset="1" stopColor="#e2d8c1" />
                   </linearGradient>
                 </defs>
                 <polygon points={`0,0 0,${EH} ${CX},${CY}`} fill="url(#env-side)" />
@@ -155,8 +155,8 @@ export default function Envelope() {
               >
                 <defs>
                   <linearGradient id="env-flap" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#c2d1e0" />
-                    <stop offset="1" stopColor="#a3b8cd" />
+                    <stop offset="0" stopColor="#f3ecdc" />
+                    <stop offset="1" stopColor="#e4d9c1" />
                   </linearGradient>
                 </defs>
                 <polygon points={`0,0 ${EW},0 ${CX},${CY}`} fill="url(#env-flap)" />

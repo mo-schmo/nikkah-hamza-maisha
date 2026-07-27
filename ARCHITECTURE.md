@@ -119,9 +119,10 @@ the bus in `useFrame`, driving springs with `@react-spring/three`.
 
 CSS custom properties on `:root`:
 
-- Colors: `--color-slate-blue` `#556080`, `--color-powder-blue` `#A9BCD0`,
+- Colors: `--color-slate-blue` `#A8546A` (primary dusty rose),
+  `--color-slate-blue-deep` `#6F3446`, `--color-powder-blue` `#EAA9B6`,
   `--color-ivory` / `--color-cream` `#F4EFE2`, `--color-gold` `#C7A65A`,
-  `--color-ink` `#2C3A4F`, `--color-page-bg` `#FBF9F4`.
+  `--color-ink` `#3F3239`, `--color-page-bg` `#FBF9F4`.
   Semantic aliases: `--bg`, `--surface`, `--text`, `--text-muted`, `--accent`,
   `--accent-soft`.
 - Fonts: `--font-script` (Great Vibes / Alex Brush), `--font-script-alt`

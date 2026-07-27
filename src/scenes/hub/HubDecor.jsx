@@ -1,6 +1,7 @@
 const SLATE = 'var(--color-slate-blue)'
-const POWDER = 'var(--color-powder-blue)'
 const CREAM = 'var(--color-cream)'
+/* Beige to match the landing-page envelope (keeps the two envelopes consistent). */
+const ENV_BEIGE = '#dccfb4'
 
 /**
  * Flat illustration of a Muslim couple (groom in white thobe + kufi, bride in
@@ -10,7 +11,7 @@ const CREAM = 'var(--color-cream)'
 export function NikahCouple({ className = '' }) {
   const WHITE = '#fdfcf9'
   const SHADE = '#e2ddd0'
-  const LINE = '#8a93a6'
+  const LINE = '#b39aa0'
   const SKIN = '#e7c19c'
   const SKIN2 = '#d6a97e'
   const DARK = '#3b332e'
@@ -182,8 +183,8 @@ export function EnvelopeMotif({ className = '' }) {
         width="820"
         height="430"
         rx="18"
-        fill={POWDER}
-        opacity="0.5"
+        fill={ENV_BEIGE}
+        opacity="0.55"
       />
       <path
         d="M40 168 L 450 470 L 860 168"
@@ -194,8 +195,8 @@ export function EnvelopeMotif({ className = '' }) {
       />
       <path
         d="M40 168 L 450 30 L 860 168 L 450 300 Z"
-        fill={POWDER}
-        opacity="0.42"
+        fill={ENV_BEIGE}
+        opacity="0.5"
         stroke={CREAM}
         strokeWidth="2"
       />

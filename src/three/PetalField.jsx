@@ -28,7 +28,7 @@ function makeHeartTexture() {
   return texture
 }
 
-const HEART_COLORS = ['#d98ea0', '#e6b7c0', '#c7a65a', '#a9bcd0', '#b87d8c']
+const HEART_COLORS = ['#d98ea0', '#e6b7c0', '#c7a65a', '#f2c9d3', '#b87d8c']
 
 function petalCount() {
   if (typeof window === 'undefined') return 120

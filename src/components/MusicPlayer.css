@@ -182,7 +182,7 @@
 }
 
 .music__btn--play:hover:not(:disabled) {
-  background: #4a566f;
+  background: var(--color-slate-blue-deep);
 }
 
 .music__btn:disabled {
